@@ -1,0 +1,14 @@
+# Glossary
+
+One entry per term, variable or code the project uses. Keep the canonical name, the meaning, the unit and anything that is easy to get wrong.
+
+| Term | Meaning | Unit / values | Notes |
+|---|---|---|---|
+| Turnover (`Umsatz`) | Revenue of one product group on one day; the target variable | currency not stated | Not item counts. Shows what was sold, not what customers wanted (sold-out days are not marked). |
+| Product group (`Warengruppe`) | 1 Bread, 2 Rolls, 3 Croissants, 4 Confectionery, 5 Cakes, 6 Seasonal bread | code 1–6 | Seasonal bread only Oct–Jan; confectionery has no rows on 53 days. |
+| Decision time | Afternoon of the day before the forecast day | – | Sets what counts as known in advance (canvas block 6). |
+| Kiel Week (`KielerWoche`) | Sailing festival in Kiel, 9 days per year | 0/1 | Only 5 Kiel Weeks fall into the sales data (2014–2018). |
+| MAPE | Mean absolute percentage error: average of abs(actual − forecast) / actual | % | Course metric, computed per product group. Treats too high and too low the same; large on low-turnover days. |
+| Baseline (last year) | Turnover of the same group 364 days earlier; Kiel Week/holidays matched to last year's corresponding day | turnover | The benchmark every model must beat. |
+| D, D−1, D−2 | Forecast day, decision day (afternoon), day before the decision day | – | Turnover up to D−2 may be used; D−1 and D may not. |
+| Leakage | Information that would not be available at decision time reaching the model or evaluation | – | Makes results look better than they will be in use. See canvas block 6. |
