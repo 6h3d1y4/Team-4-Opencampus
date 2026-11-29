@@ -23,6 +23,7 @@
 <!-- The analysis questions that would change the decision. For each: what the data can answer, and what it cannot. -->
 **Q-a (main):** What turnover will each of the six product groups have tomorrow?
 **Q-b:** What drives the differences between days (weekday, season, holidays, Kiel Week, weather), so the manager sees why tomorrow is high or low?
+**Hypotheses chosen by the team (2026-11-29):** H2 stocking up before closed days · H3 school holidays lower bread/rolls · H4 Kiel Week raises rolls/croissants, not confectionery · H6 warm, dry days sell more · H8 a model beats "same day last year" for the main groups, not for seasonal bread.
 **The data cannot answer:** true demand on sold-out days (only sales are recorded); item counts or waste; reliable Kiel Week or seasonal-bread effects (only 5 Kiel Weeks, 5 seasons); school holidays and other events (not in the data, would need external sources).
 
 ### 3. Audiences 👤
@@ -90,6 +91,13 @@ Implemented: C1–C4 on the raw data; C2, C5, C6, C7 on the prepared table (`che
 
 ### 10. Findings 🤖
 <!-- What we learned, how sure we are, and what the data cannot tell. -->
+First descriptive answers (2026-11-29, `1_DatasetCharacteristics/first_hypotheses.ipynb`; index = turnover / normal days of same group, weekday, month, year; not yet validated):
+- **H2 supported:** day before a closed holiday: bread x2.3, rolls x1.6, cakes x1.4 (19 of 20 days above normal); not confectionery.
+- **H3 rejected, opposite direction:** school holidays *raise* rolls (+21 %) and croissants (+25 %); summer +28 % / +41 %. Possibly tourists. Variable kept.
+- **H4 mostly supported:** Kiel Week raises rolls and croissants in all 5 years (+14 to +31 %); confectionery also up in 4 of 5 years (not as expected). Only 5 cases.
+- **H6 weak:** within the same month weather moves turnover by a few % only; hot days +7-8 % for rolls/croissants; rain about -1 to -2 %.
+- **H8 open:** model step.
+Manager deliverable: [docs/fact-sheet-for-manager.md](docs/fact-sheet-for-manager.md).
 
 ### 11. Recommendation 👤
 <!-- What the decision-maker should do, under which conditions. Signed off by the team. -->

@@ -25,3 +25,4 @@ One entry per term, variable or code the project uses. Keep the canonical name, 
 | `day_before_closed_holiday` | Next day is New Year, Good Friday, Christmas Day, Boxing Day, Labour Day or Reformation Day | 0/1 | Shop normally closed on those holidays. |
 | `weather_category` | WMO weather code grouped into: no notable weather, rain, snow, fog, thunderstorm | category | Missing code = no notable weather (D5). |
 | `temperature_band` | Temperature as category | cold < 5, mild 5–15, warm 15–25, hot ≥ 25 °C | Cut-offs proposed by the agent. |
+| Index (vs. normal days) | Turnover of a day divided by the mean turnover of normal days with the same product group, weekday, month and year | ratio, 1.00 = normal | Normal day = not a public holiday, Kiel Week, New Year's Eve or day before a closed holiday. Used in `first_hypotheses.ipynb`. |

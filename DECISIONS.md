@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-11-29: Hypotheses to pursue
+**Canvas block:** 2, 10
+**Decision:** Pursue H2 (stocking up before closed days), H3 (school holidays), H4 (Kiel Week), H6 (weather), H8 (model vs. "same day last year"). The manager fact sheet answers H2, H3, H4 and H6; H8 follows after the model step.
+**Reason:** H2-H6 can be answered from the data now; H8 needs a model.
+**Alternatives considered:** H1 (weekday per group), H5 (New Year's Eve), H7 (trend): not chosen.
+**Decided by:** Team 4
+
 ## 2026-11-29: P1 Only last-year turnover as turnover-based variable
 **Canvas block:** 6
 **Decision:** The only variable built from turnover is the turnover of a comparable day about one year earlier (364 days back; Kiel Week, public holidays, 24 and 31 Dec matched to last year's equivalent).
