@@ -39,7 +39,7 @@ BASE_URL = "https://raw.githubusercontent.com/opencampus-sh/intro-to-data-scienc
 sales = pd.read_csv(BASE_URL + "umsatzdaten_gekuerzt.csv")
 ```
 
-[List here any additional data sources you use and the variables you created from them.]
+Additional data sources: [`data/public_holidays_sh.csv`](data/public_holidays_sh.csv) and [`data/school_holidays_sh.csv`](data/school_holidays_sh.csv): Schleswig-Holstein public holidays (SH Sonn- und Feiertagsgesetz § 2) and school holidays ([KMK archive](https://www.kmk.org/service/ferien/archiv-der-ferientermine.html)), 2012 – summer 2019. Variables: public holiday yes/no, school holiday yes/no. Details in [`data/README.md`](data/README.md).
 
 ## Setup
 

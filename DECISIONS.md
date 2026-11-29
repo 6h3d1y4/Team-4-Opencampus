@@ -2,6 +2,13 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-11-29: D8 implemented – holiday sources
+**Canvas block:** 5, 7
+**Decision:** Public holidays computed from the SH Sonn- und Feiertagsgesetz § 2 (movable dates from Easter); school holidays typed from the KMK PDFs 2011/12 – 2018/19. Stored as `data/public_holidays_sh.csv` and `data/school_holidays_sh.csv`; sources in `data/README.md`; checked by `checks/test_holidays.py`.
+**Reason:** Official sources; plain date lists can be checked by hand; no extra package needed.
+**Alternatives considered:** A holiday package (`holidays`); third-party websites.
+**Decided by:** Team 4 (implementation by agent, sources to be spot-checked by the team)
+
 ## 2026-11-29: D1 Days without any sales are closed days
 **Canvas block:** 7
 **Decision:** Treat the 38 dates with no sales rows as closed; exclude from training, do not forecast.

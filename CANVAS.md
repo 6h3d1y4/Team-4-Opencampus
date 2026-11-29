@@ -46,6 +46,7 @@
 **Key:** `id` = `YYMMDD` + group, unique. No missing values in sales; missing *rows* instead: 38 days without any sales, confectionery absent on 53 days.
 **Gaps:** weather missing on 3 sales days and 13 test-year days; weather code missing on 26 % of days, not at random; cloud cover missing 10 days (Oct–Nov 2017).
 **Watch:** New Year's Eve cakes ~6× normal; one-off spike on 2014-05-05; turnover level ~17 % lower from 2016 on than in 2014.
+**Added (D8):** SH public holidays and school holidays 2012 – summer 2019 in `data/` (sources in `data/README.md`). The shop is closed on some holidays (New Year, Good Friday, Christmas) but open on others (Easter Monday, Ascension, 3 Oct).
 Details: [docs/data-fact-sheet.md](docs/data-fact-sheet.md).
 
 ### 6. Known in advance 👤

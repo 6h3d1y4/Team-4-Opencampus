@@ -12,7 +12,7 @@ This file tells coding agents (Claude Code, Codex, Cursor, …) what this projec
 ## Data
 
 - Sales, weather and Kiel Week data: see the [dataset documentation](https://github.com/opencampus-sh/intro-to-data-science-and-ml/blob/main/data/bakery/README.md). Load the files from `https://raw.githubusercontent.com/opencampus-sh/intro-to-data-science-and-ml/main/data/bakery/`.
-- Additional data sources: [list them with link and the variables created from them]
+- Additional data sources: [`data/public_holidays_sh.csv`](data/public_holidays_sh.csv) and [`data/school_holidays_sh.csv`](data/school_holidays_sh.csv): Schleswig-Holstein public holidays (SH Sonn- und Feiertagsgesetz § 2) and school holidays ([KMK archive](https://www.kmk.org/service/ferien/archiv-der-ferientermine.html)), 2012 – summer 2019. Variables: public holiday yes/no, school holiday yes/no. Details in [`data/README.md`](data/README.md).
 
 ## Conventions
 

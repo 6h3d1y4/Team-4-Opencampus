@@ -54,6 +54,10 @@ All numbers below come from running the code, not from the documentation.
 - Sales ← Kiel Week (left join on `Datum`): non-Kiel-Week days come back empty and must be set to 0. Row count unchanged: 9,334.
 - No duplicate keys on either side, so neither join can multiply rows.
 
-## 5. Not in the data
+## 5. Added data
 
-Public holidays and school holidays (Schleswig-Holstein), prices, item counts, waste, sold-out days, promotions, other events.
+Schleswig-Holstein public holidays and school holidays, see [`data/README.md`](../data/README.md). Inside the sales period the shop has no sales on New Year, Good Friday, 25/26 Dec and 31 Oct 2017 (each 0 of 5 / 0 of 1), and on 4 of 5 Labour Days; it has sales on all 5 Easter Mondays, Ascension Days and German Unity Days and on 4 of 5 Whit Mondays.
+
+## 6. Not in the data
+
+Prices, item counts, waste, sold-out days, promotions, other events.

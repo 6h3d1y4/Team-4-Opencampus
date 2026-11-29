@@ -18,3 +18,5 @@ One entry per term, variable or code the project uses. Keep the canonical name, 
 | Wind speed (`Windgeschwindigkeit`) | Mean wind speed of the day | m/s | Observed, not forecast. |
 | Weather code (`Wettercode`) | WMO present-weather code of the day | 0–99 (41 codes occur) | Missing on 26 % of days, mostly calm/warm days: probably "nothing notable", not random. |
 | Day without sales | A date with no sales row in any product group | – | 38 days in 2013–2018, mostly public holidays. Whether these mean "closed" is decision D1. |
+| Public holiday (SH) | Statutory holiday in Schleswig-Holstein | date list `data/public_holidays_sh.csv` | Not the same as a closed day: the shop opens on Easter Monday, Ascension, 3 Oct. Reformation Day only from 2018 (and 2017 one-off). |
+| School holiday (SH) | School holiday period in Schleswig-Holstein, first and last day included | date ranges `data/school_holidays_sh.csv` | From KMK; includes the Friday bridge day after Ascension. No winter holidays in SH. |
