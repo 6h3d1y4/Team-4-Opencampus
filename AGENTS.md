@@ -38,3 +38,4 @@ This file tells coding agents (Claude Code, Codex, Cursor, …) what this projec
 - Checks: `checks/`, run with `uv run pytest checks/`; experiment log: `experiments/LOG.md`
 - Tracker: GitHub Issues on `6h3d1y4/Team-4-Opencampus` with labels `analysis-plan`, `experiment`, `ready-for-agent`
 - Data: sales (`umsatzdaten_gekuerzt.csv`), weather and Kiel Week files, loaded from `https://raw.githubusercontent.com/opencampus-sh/intro-to-data-science-and-ml/main/data/bakery/`. Raw data is read-only.
+

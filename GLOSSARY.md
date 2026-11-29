@@ -12,3 +12,9 @@ One entry per term, variable or code the project uses. Keep the canonical name, 
 | Baseline (last year) | Turnover of the same group 364 days earlier; Kiel Week/holidays matched to last year's corresponding day | turnover | The benchmark every model must beat. |
 | D, D−1, D−2 | Forecast day, decision day (afternoon), day before the decision day | – | Turnover up to D−2 may be used; D−1 and D may not. |
 | Leakage | Information that would not be available at decision time reaching the model or evaluation | – | Makes results look better than they will be in use. See canvas block 6. |
+| `id` | Row key of sales and Kaggle submission | `YYMMDD` + group, e.g. 1307011 | Unique; always consistent with `Datum` and `Warengruppe`. |
+| Cloud cover (`Bewoelkung`) | Mean cloud cover of the day | octas, 0 (clear) – 8 (overcast) | Missing 2017-10-30 – 2017-11-08. Observed, not forecast. |
+| Temperature (`Temperatur`) | Mean temperature of the day in Kiel | °C | Observed, not forecast. |
+| Wind speed (`Windgeschwindigkeit`) | Mean wind speed of the day | m/s | Observed, not forecast. |
+| Weather code (`Wettercode`) | WMO present-weather code of the day | 0–99 (41 codes occur) | Missing on 26 % of days, mostly calm/warm days: probably "nothing notable", not random. |
+| Day without sales | A date with no sales row in any product group | – | 38 days in 2013–2018, mostly public holidays. Whether these mean "closed" is decision D1. |

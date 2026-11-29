@@ -42,6 +42,11 @@
 
 ### 5. Data 🤖
 <!-- Sources, unit of observation, period covered, keys, known gaps. Link the data fact sheet. -->
+**Sources:** sales (9,334 rows, one row = product group × day, 2013-07-01 – 2018-07-31), weather (one row = day, 2012 – 2019-08-01), Kiel Week (9 days per year, 2012–2019). Joined on `Datum`; joins keep 9,334 rows.
+**Key:** `id` = `YYMMDD` + group, unique. No missing values in sales; missing *rows* instead: 38 days without any sales, confectionery absent on 53 days.
+**Gaps:** weather missing on 3 sales days and 13 test-year days; weather code missing on 26 % of days, not at random; cloud cover missing 10 days (Oct–Nov 2017).
+**Watch:** New Year's Eve cakes ~6× normal; one-off spike on 2014-05-05; turnover level ~17 % lower from 2016 on than in 2014.
+Details: [docs/data-fact-sheet.md](docs/data-fact-sheet.md).
 
 ### 6. Known in advance 👤
 <!-- What information is available at the moment the result is needed? Everything else is leakage. -->
@@ -52,9 +57,27 @@
 
 ### 7. Data decisions 👤
 <!-- Joins, missing values, encodings, exclusions, each with a reason. Link the entries in DECISIONS.md. -->
+All decided 2026-11-29, details in `DECISIONS.md`:
+- **D1 Days without any sales (38):** treated as closed; excluded from training, not forecast.
+- **D2 Confectionery missing (53 days):** rows left out, not filled with 0.
+- **D3 Seasonal bread:** trained and forecast only in season (late Oct – early Jan).
+- **D4 Missing weather values:** filled with the average of that calendar month, computed from training-period weather only.
+- **D5 Weather code:** grouped into a few categories (no notable weather / rain / snow / fog / thunderstorm); missing = no notable weather.
+- **D6 Extreme days:** kept; New Year's Eve gets its own marker; 2014-05-05 kept (cause open).
+- **D7 Level drop 2014→2016:** all years used, with a year/trend variable.
+- **D8 Holidays:** Schleswig-Holstein public and school holidays added from an official calendar as a hand-checkable date list (source listed in `AGENTS.md`).
 
 ### 8. Checks 🤖
 <!-- Checkpoints and the invariants that must hold at each (row counts, keys, date ranges, IDs, baseline). Link checks/. -->
+Confirmed 2026-11-29; run with `uv run pytest checks/` (see `checks/`):
+- **C1** Sales: one row per date × product group; `id` matches date + group.
+- **C2** Joining weather and Kiel Week keeps the row count (9,334 for training).
+- **C3** Turnover never missing and > 0; product group always 1–6.
+- **C4** Seasonal bread only in October – January.
+- **C5** Training data ends 2018-07-31; no test-year dates in training.
+- **C6** Every turnover-based feature uses data from D−2 or earlier.
+- **C7** After filling, no weather value is missing on any training or test day.
+Implemented now: C1, C2, C3, C4 (raw data). C5–C7 to be added once the prepared dataset and features exist.
 
 ---
 
@@ -73,6 +96,8 @@
 
 ## Open questions
 <!-- Parking lot. Each item names who resolves it. -->
+- **Why are there no sales on some ordinary days** (e.g. 2014-05-03/04, 2016-07-07, 2016-08-14/15, 2017-07-04, 2017-10-23)? Closed for renovation, data gap? Team / client.
+- **What happened on 2014-05-05** (rolls, cakes, croissants far above normal)? Team / client.
 - **What MAPE counts as "good enough" to act on?** Team, after the baseline is computed.
 - **How do we act on the error-cost preferences (block 4) when MAPE treats too high and too low the same?** Team; only MAPE is measured for now.
 - **Do the error-cost preferences match the client's view?** Confirm with the operations manager.

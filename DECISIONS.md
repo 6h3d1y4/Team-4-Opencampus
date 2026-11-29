@@ -2,6 +2,69 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-11-29: D1 Days without any sales are closed days
+**Canvas block:** 7
+**Decision:** Treat the 38 dates with no sales rows as closed; exclude from training, do not forecast.
+**Reason:** Mostly public holidays; a 0 would teach false zero days and breaks MAPE.
+**Alternatives considered:** Fill with 0.
+**Decided by:** Team 4
+
+## 2026-11-29: D2 Missing confectionery rows are left out
+**Canvas block:** 7
+**Decision:** Do not create rows for the 53 confectionery gaps.
+**Reason:** Gaps cluster in 2013–14 and around Christmas: looks like "not offered", not zero demand; 0 breaks MAPE.
+**Alternatives considered:** Fill with 0.
+**Decided by:** Team 4
+
+## 2026-11-29: D3 Seasonal bread only in season
+**Canvas block:** 7
+**Decision:** Train and forecast seasonal bread only for in-season days (late Oct – early Jan).
+**Reason:** The bakery sets the season, so it is known in advance.
+**Alternatives considered:** Model all year with zeros outside the season.
+**Decided by:** Team 4
+
+## 2026-11-29: D4 Missing weather filled with monthly average
+**Canvas block:** 7
+**Decision:** Fill missing temperature, wind and cloud cover with the average of the same calendar month, computed from training-period weather only.
+**Reason:** Simple and does not use future values; test days cannot be dropped because Kaggle scores every day.
+**Alternatives considered:** Interpolate from neighbouring days; drop days.
+**Decided by:** Team 4
+
+## 2026-11-29: D5 Weather code grouped
+**Canvas block:** 7
+**Decision:** Group the 41 WMO codes into: no notable weather / rain / snow / fog / thunderstorm; missing code = no notable weather.
+**Reason:** Missing codes occur on warm, clear days (15.4 °C vs 10.9 °C; cloud 3.3 vs 5.3 octas); 41 codes are too many to learn.
+**Alternatives considered:** Drop the weather code.
+**Decided by:** Team 4
+
+## 2026-11-29: D6 Extreme days kept
+**Canvas block:** 7
+**Decision:** Keep New Year's Eve (with its own marker) and 2014-05-05 in training.
+**Reason:** New Year's Eve recurs every year; unusual real data is not removed without a known cause.
+**Alternatives considered:** Remove extreme days.
+**Decided by:** Team 4
+
+## 2026-11-29: D7 All years used with a trend
+**Canvas block:** 7
+**Decision:** Use 2013–2018 with a year/trend variable.
+**Reason:** Keeps all data while letting the model learn the ~17 % lower level from 2016 on; revisit if older years hurt validation.
+**Alternatives considered:** Train only from 2016; ignore the drop.
+**Decided by:** Team 4
+
+## 2026-11-29: D8 Add holidays and school holidays
+**Canvas block:** 7
+**Decision:** Add Schleswig-Holstein public holidays and school holidays from an official calendar as a hand-checkable date list.
+**Reason:** Allowed by block 6 and used by the manager today.
+**Alternatives considered:** No holidays; install a holiday package.
+**Decided by:** Team 4
+
+## 2026-11-29: Checks C1–C7 confirmed
+**Canvas block:** 8
+**Decision:** Keep all seven proposed checks (see canvas block 8).
+**Reason:** They protect keys, row counts, value ranges, the split and the block-6 boundary.
+**Alternatives considered:** A subset.
+**Decided by:** Team 4
+
 ## 2026-11-29: Leakage boundary – known at the afternoon before
 **Canvas block:** 6
 **Decision:** Features may use turnover up to D−2, calendar facts known ahead, and tomorrow's weather (observed weather as stand-in for the forecast).
