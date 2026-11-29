@@ -2,6 +2,27 @@
 
 Newest first. One entry per decision taken at a stop point.
 
+## 2026-11-29: P1 Only last-year turnover as turnover-based variable
+**Canvas block:** 6
+**Decision:** The only variable built from turnover is the turnover of a comparable day about one year earlier (364 days back; Kiel Week, public holidays, 24 and 31 Dec matched to last year's equivalent).
+**Reason:** Kaggle hides the test-year turnover, so turnover from two days earlier cannot be computed for test days. Same variable for validation and Kaggle; matches the baseline.
+**Alternatives considered:** Recent turnover only in validation (two different models); filling recent turnover with own forecasts (errors accumulate).
+**Decided by:** Team 4
+
+## 2026-11-29: P2 Prepare training data now, Kaggle test rows later
+**Canvas block:** 7
+**Decision:** The preparation notebook handles the Kaggle test file automatically once `data/test.csv` exists; until then only training rows are prepared.
+**Reason:** The test file is only available on Kaggle (login needed).
+**Alternatives considered:** Build test rows ourselves (we do not know which date x group combinations Kaggle scores).
+**Decided by:** Team 4
+
+## 2026-11-29: P3 Checkpoints of the data preparation
+**Canvas block:** 8
+**Decision:** Load (row counts vs. course README), merge (9,334 rows, one per date x group), features (no missing weather, turnover variable at least 2 days back, holiday flags match their lists, weekday Monday-Sunday). Split checks belong to the baseline step.
+**Reason:** Each compares the pipeline with an independent source.
+**Alternatives considered:** Checking only the final table.
+**Decided by:** Team 4
+
 ## 2026-11-29: D8 implemented – holiday sources
 **Canvas block:** 5, 7
 **Decision:** Public holidays computed from the SH Sonn- und Feiertagsgesetz § 2 (movable dates from Easter); school holidays typed from the KMK PDFs 2011/12 – 2018/19. Stored as `data/public_holidays_sh.csv` and `data/school_holidays_sh.csv`; sources in `data/README.md`; checked by `checks/test_holidays.py`.

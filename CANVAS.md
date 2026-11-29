@@ -54,6 +54,7 @@ Details: [docs/data-fact-sheet.md](docs/data-fact-sheet.md).
 **Moment of decision:** afternoon of the day before the forecast day (day D−1).
 **Allowed:** turnover up to and including D−2 (today's total is incomplete in the afternoon); calendar facts known well ahead (weekday, public holidays, school holidays, Kiel Week dates); the weather forecast for D.
 **Not allowed:** turnover of D−1 or D; anything computed from them.
+**Narrowed for modelling (P1, 2026-11-29):** the only turnover-based variable is the turnover of a comparable day about one year earlier, because recent turnover does not exist for the Kaggle test year.
 **Known limit:** only observed weather exists; we use it as a stand-in for the forecast, so results will look somewhat better than in real use.
 
 ### 7. Data decisions 👤
@@ -78,7 +79,7 @@ Confirmed 2026-11-29; run with `uv run pytest checks/` (see `checks/`):
 - **C5** Training data ends 2018-07-31; no test-year dates in training.
 - **C6** Every turnover-based feature uses data from D−2 or earlier.
 - **C7** After filling, no weather value is missing on any training or test day.
-Implemented now: C1, C2, C3, C4 (raw data). C5–C7 to be added once the prepared dataset and features exist.
+Implemented: C1–C4 on the raw data; C2, C5, C6, C7 on the prepared table (`checks/test_prepared.py`) and as assert cells in `0_DataPreparation/data_preparation.ipynb`. C7 for the test year follows when `data/test.csv` is available.
 
 ---
 
@@ -98,6 +99,9 @@ Implemented now: C1, C2, C3, C4 (raw data). C5–C7 to be added once the prepare
 ## Open questions
 <!-- Parking lot. Each item names who resolves it. -->
 - **Why are there no sales on some ordinary days** (e.g. 2014-05-03/04, 2016-07-07, 2016-08-14/15, 2017-07-04, 2017-10-23)? Closed for renovation, data gap? Team / client.
+- **Kaggle test file:** someone downloads `test.csv` from Kaggle into `data/` so the test rows can be prepared. Team.
+- **Rows without `turnover_last_year`** (2,001 of 9,334, mostly the first year): drop, fill, or let the model handle them? Team, in the baseline step.
+- **Weather-code grouping and temperature bands** (cut-offs 5/15/25 °C) were proposed by the agent: team to review in the notebook.
 - **What happened on 2014-05-05** (rolls, cakes, croissants far above normal)? Team / client.
 - **What MAPE counts as "good enough" to act on?** Team, after the baseline is computed.
 - **How do we act on the error-cost preferences (block 4) when MAPE treats too high and too low the same?** Team; only MAPE is measured for now.

@@ -20,3 +20,8 @@ One entry per term, variable or code the project uses. Keep the canonical name, 
 | Day without sales | A date with no sales row in any product group | – | 38 days in 2013–2018, mostly public holidays. Whether these mean "closed" is decision D1. |
 | Public holiday (SH) | Statutory holiday in Schleswig-Holstein | date list `data/public_holidays_sh.csv` | Not the same as a closed day: the shop opens on Easter Monday, Ascension, 3 Oct. Reformation Day only from 2018 (and 2017 one-off). |
 | School holiday (SH) | School holiday period in Schleswig-Holstein, first and last day included | date ranges `data/school_holidays_sh.csv` | From KMK; includes the Friday bridge day after Ascension. No winter holidays in SH. |
+| Reference day (`ref_date`) | The comparable day one year earlier: 364 days back; for Kiel Week, public holidays, 24 and 31 Dec the matching day last year | date | 350–385 days back. |
+| `turnover_last_year` | Turnover of the same product group on the reference day | turnover | Only turnover-based variable (P1) and the baseline. Missing on 2,001 of 9,334 training rows, mostly the first year. |
+| `day_before_closed_holiday` | Next day is New Year, Good Friday, Christmas Day, Boxing Day, Labour Day or Reformation Day | 0/1 | Shop normally closed on those holidays. |
+| `weather_category` | WMO weather code grouped into: no notable weather, rain, snow, fog, thunderstorm | category | Missing code = no notable weather (D5). |
+| `temperature_band` | Temperature as category | cold < 5, mild 5–15, warm 15–25, hot ≥ 25 °C | Cut-offs proposed by the agent. |
